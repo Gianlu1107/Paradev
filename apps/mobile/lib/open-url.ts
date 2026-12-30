@@ -8,7 +8,7 @@ import { Alert, Linking } from "react-native";
  * leaving an unhandled rejection and a tap that looks dead.
  */
 export function openUrl(url: string) {
-	if (!isWebUrl(url)) {
+	if (!isExternalUrl(url)) {
 		Alert.alert(i18n._(msg({ message: "Could not open link" })), url);
 		return;
 	}
@@ -17,10 +17,11 @@ export function openUrl(url: string) {
 	});
 }
 
-function isWebUrl(url: string): boolean {
+const EXTERNAL_PROTOCOLS = new Set(["http:", "https:", "mailto:", "tel:"]);
+
+function isExternalUrl(url: string): boolean {
 	try {
-		const { protocol } = new URL(url);
-		return protocol === "http:" || protocol === "https:";
+		return EXTERNAL_PROTOCOLS.has(new URL(url).protocol);
 	} catch {
 		return false;
 	}
