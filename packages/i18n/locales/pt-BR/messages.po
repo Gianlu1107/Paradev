@@ -6469,7 +6469,6 @@ msgstr "Não foi possível carregar os branches"
 
 msgid "Could not load chats"
 msgstr "Não foi possível carregar os chats"
-msgstr "Não foi possível carregar as branches"
 
 msgid "Could not load environments"
 msgstr "Não foi possível carregar os ambientes"

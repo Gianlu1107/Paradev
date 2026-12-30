@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
 import type { MachineSize } from "@superset/shared/billing";
 import { ActivityIndicator, View } from "react-native";
-import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import type { MachineSizeOption } from "@/hooks/useMachineSizeOptions";
 import { ListRow } from "../ListRow";
 import { ListRowCheck } from "../ListRowCheck";
+import { LoadFailedNotice } from "../LoadFailedNotice";
 
 /** The machine sizes a plan offers. `pendingSize` is being applied, and locks the list. */
 export function MachineSizeList({
@@ -28,20 +28,14 @@ export function MachineSizeList({
 	const { t } = useLingui();
 
 	if (options.length === 0) {
-		return (
-			<View className="items-center gap-3 py-8">
-				{failed ? (
-					<>
-						<Text className="text-muted-foreground text-center text-sm">
-							{t({ message: "Could not load machine sizes" })}
-						</Text>
-						<Button size="sm" variant="secondary" onPress={onRetry}>
-							<Text>{t({ message: "Try again" })}</Text>
-						</Button>
-					</>
-				) : (
-					<ActivityIndicator />
-				)}
+		return failed ? (
+			<LoadFailedNotice
+				message={t({ message: "Could not load machine sizes" })}
+				onRetry={onRetry}
+			/>
+		) : (
+			<View className="items-center py-8">
+				<ActivityIndicator />
 			</View>
 		);
 	}
