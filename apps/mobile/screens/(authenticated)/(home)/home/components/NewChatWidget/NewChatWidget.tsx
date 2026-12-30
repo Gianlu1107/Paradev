@@ -10,6 +10,7 @@ import { Alert } from "react-native";
 import type { PromptInputMessage } from "@/components/ai-elements/prompt-input";
 import { usePendingCloudCreatesStore } from "@/hooks/useCloudWorkspaces";
 import type { HostWorkspaceItem } from "@/hooks/useHostWorkspaces";
+import { useMachineSizeOptions } from "@/hooks/useMachineSizeOptions";
 import { waitForPrepared } from "@/lib/attachments/swapPrepared";
 import { awaitAttachmentUploads } from "@/lib/attachments/upload";
 import { errorCopy } from "@/lib/errors";
@@ -96,6 +97,12 @@ export function NewChatWidget({
 	const setBaseBranch = useNewSessionPreferencesStore(
 		(state) => state.setBaseBranch,
 	);
+	const pickedSize = useNewSessionPreferencesStore(
+		(state) => state.machineSize,
+	);
+	const setMachineSize = useNewSessionPreferencesStore(
+		(state) => state.setMachineSize,
+	);
 
 	const { place, selectedTarget, targetsAnswer, targetsError, retryTargets } =
 		useNewChatTargets(workspaces);
@@ -110,6 +117,18 @@ export function NewChatWidget({
 		targets: targetsAnswer,
 		environments: isCloudTarget ? environmentsQuery : null,
 	});
+
+	const cloudRepository = selectedEnvironment?.repositories[0] ?? null;
+	const { options: sizeOptions, defaultSize } = useMachineSizeOptions({
+		enabled: isCloudTarget,
+	});
+	const offeredSize = (size: string | null | undefined) =>
+		sizeOptions.find((option) => option.size === size);
+	const machineSize = offeredSize(pickedSize)?.size ?? null;
+	const shownSize =
+		offeredSize(machineSize) ??
+		offeredSize(selectedEnvironment?.machineSize) ??
+		offeredSize(defaultSize);
 
 	const { data: branchData } = useQuery({
 		queryKey: [
@@ -183,10 +202,13 @@ export function NewChatWidget({
 	];
 	// Null until the branch list resolves. The previous fallback was the literal
 	// string "default", which reads as a branch name and is not one.
+	const defaultBranch = isCloudTarget
+		? cloudRepository?.defaultBranch
+		: branchData?.defaultBranch;
 	const branchLabel =
-		isSessionTarget || isCloudTarget
+		isSessionTarget && !isCloudTarget
 			? null
-			: (baseBranch ?? branchData?.defaultBranch ?? null);
+			: (baseBranch ?? defaultBranch ?? null);
 
 	// Only a request made after mount counts: the store keeps the last nonce,
 	// and a remount that read it as "positive" would focus without anyone
@@ -222,6 +244,7 @@ export function NewChatWidget({
 	// React Native's — so both are cleared here.
 	const resetComposer = () => {
 		setBaseBranch(null);
+		setMachineSize(null);
 		composerRef.current?.clear();
 		draft.clear();
 	};
@@ -284,7 +307,8 @@ export function NewChatWidget({
 		if (selectedTarget.kind === "cloud") {
 			await createCloudWorkspace
 				.mutateAsync({
-					branch: null,
+					branch: baseBranch,
+					machineSize,
 					environmentId: selectedEnvironment?.id ?? null,
 					agent: effectiveAgentId,
 					model,
@@ -335,6 +359,9 @@ export function NewChatWidget({
 				]
 			: []),
 		...(branchLabel ? [{ id: "branch", label: branchLabel, muted: true }] : []),
+		...(selectedTarget && isCloudTarget && shownSize
+			? [{ id: "machine-size", label: shownSize.name, muted: true }]
+			: []),
 	];
 
 	const selectedModel = {
@@ -446,6 +473,16 @@ export function NewChatWidget({
 					pushSheet({
 						pathname: "/(authenticated)/(home)/new-session/environment",
 						params: { projectId: selectedTarget?.projectId ?? "" },
+					});
+				} else if (id === "machine-size") {
+					pushSheet({
+						pathname: "/(authenticated)/(home)/new-session/machine-size",
+						params: { selectedSize: shownSize?.size ?? "" },
+					});
+				} else if (isCloudTarget) {
+					pushSheet({
+						pathname: "/(authenticated)/(home)/new-session/branch",
+						params: { repositoryId: cloudRepository?.id ?? "" },
 					});
 				} else if (selectedTarget?.projectId) {
 					pushSheet({

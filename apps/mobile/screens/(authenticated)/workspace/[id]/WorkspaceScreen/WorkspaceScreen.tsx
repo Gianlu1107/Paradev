@@ -184,6 +184,7 @@ import { orderTerminalRows } from "../utils/orderTerminalRows";
 import { PULL_REQUEST_SYMBOL, pullRequestStatus } from "../utils/pullRequest";
 import { sessionsNeedingMe } from "../utils/sessionsNeedingMe";
 import { startAgentChat, startStoredLaunch } from "../utils/startAgentChat";
+import { BoxOutOfMemoryBanner } from "./components/BoxOutOfMemoryBanner";
 import { ChatPane, type ChatPaneHandle } from "./components/ChatPane";
 import { CloudWorkspaceRefusedState } from "./components/CloudWorkspaceRefusedState";
 import { StoredChatView } from "./components/StoredChatView";
@@ -2138,6 +2139,9 @@ export function WorkspaceScreen() {
 						)}
 					</View>
 				</LoadClockProvider>
+				{cloud && host && !refusal && !wakeFailed ? (
+					<BoxOutOfMemoryBanner cloud={cloud} />
+				) : null}
 			</View>
 
 			{showComposer && !voiceActive ? (

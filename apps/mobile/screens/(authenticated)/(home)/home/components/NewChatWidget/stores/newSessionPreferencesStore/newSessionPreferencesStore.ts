@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import type { MachineSize } from "@superset/shared/billing";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -16,6 +17,8 @@ interface NewSessionPreferencesStore {
 	projectByPlace: Record<string, string>;
 	/** Draft base branch for the next session; null = default branch. */
 	baseBranch: string | null;
+	/** Cloud only, for the next session: null = the environment's size, else the plan's default. */
+	machineSize: MachineSize | null;
 	/** Cloud only: the environment last picked for each project. */
 	environmentByProject: Record<string, string>;
 	/**
@@ -33,6 +36,7 @@ interface NewSessionPreferencesStore {
 	setPlaceId: (placeId: string) => void;
 	setProject: (placeId: string, projectId: string | null) => void;
 	setBaseBranch: (baseBranch: string | null) => void;
+	setMachineSize: (machineSize: MachineSize | null) => void;
 	setEnvironment: (projectId: string | null, environmentId: string) => void;
 	setModel: (presetId: string, model: string) => void;
 	setEffort: (presetId: string, effort: string) => void;
@@ -47,6 +51,7 @@ export const useNewSessionPreferencesStore =
 				placeId: null,
 				projectByPlace: {},
 				baseBranch: null,
+				machineSize: null,
 				environmentByProject: {},
 				modelByAgent: {},
 				effortByAgent: {},
@@ -64,8 +69,11 @@ export const useNewSessionPreferencesStore =
 						},
 					})),
 				setBaseBranch: (baseBranch) => set({ baseBranch }),
+				setMachineSize: (machineSize) => set({ machineSize }),
+				// Another environment can open another repository, without that branch.
 				setEnvironment: (projectId, environmentId) =>
 					set((state) => ({
+						baseBranch: null,
 						environmentByProject: {
 							...state.environmentByProject,
 							[projectId ?? NO_PROJECT_KEY]: environmentId,

@@ -63,6 +63,7 @@ describe("openNudgeSocket", () => {
 		stop = openNudgeSocket({
 			organizationId: "org",
 			onMessage: () => {},
+			onBoxPressure: () => {},
 			onOpen: () => opened++,
 		});
 		await settle();

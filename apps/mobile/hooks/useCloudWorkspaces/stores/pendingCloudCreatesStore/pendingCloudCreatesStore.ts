@@ -1,3 +1,4 @@
+import type { MachineSize } from "@superset/shared/billing";
 import { create } from "zustand";
 import type { CloudWorkspaceRow } from "../../useCloudWorkspaces";
 
@@ -10,6 +11,8 @@ interface PendingCloudLaunch {
 
 export interface CloudCreateRequest {
 	branch: string | null;
+	/** Unset = the environment's size, else the plan's default. */
+	machineSize?: MachineSize | null;
 	environmentId: string | null;
 	agent: string | null;
 	model: string | null;

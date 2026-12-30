@@ -96,10 +96,14 @@ export const MOBILE_NO_STORY_ALLOWED: Record<string, string> = {
 		"Holds the live voice session and reads the route. VoiceDock has stories.",
 	[`${MOBILE_WORKSPACE}/WorkspaceScreen`]:
 		"Needs the router, a host and its sessions. The states it shows have stories.",
+	[`${MOBILE_WORKSPACE}/WorkspaceScreen/components/BoxOutOfMemoryBanner`]:
+		"Reads live box pressure and the router. OutOfMemoryNotice has stories.",
 	[`${MOBILE_WORKSPACE}/WorkspaceScreen/components/ChatPane`]:
 		"Checks and resumes a live chat on a host. StoredChatView shows the transcript states.",
 	[`${MOBILE_WORKSPACE}/WorkspaceScreen/components/WorkspaceHeaderToolbar`]:
 		"Renders into HeaderToolbar, which needs the router.",
+	[`${MOBILE_WORKSPACE}/actions/components/WorkspaceMachine`]:
+		"Reads the plan's machine sizes and the router. MachineActions has stories.",
 	[`${MOBILE_WORKSPACE}/actions/components/WorkspacePages`]:
 		"Reads the pages list. PageCard has stories.",
 	[`${MOBILE_WORKSPACE}/actions/components/WorkspacePullRequests`]:

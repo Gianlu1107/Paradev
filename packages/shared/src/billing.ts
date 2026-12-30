@@ -835,3 +835,16 @@ export function machineSpec(size: MachineSize): {
 	const vcpus = MACHINE_SIZE_VCPUS[size];
 	return { vcpus, memoryGb: vcpus * MEMORY_GB_PER_VCPU };
 }
+
+/** The next size up in `offered`, or `current` when nothing larger is offered. */
+export function nextMachineSize(
+	offered: readonly MachineSize[],
+	current: MachineSize,
+): MachineSize {
+	const vcpus = (size: MachineSize) => machineSpec(size).vcpus;
+	const larger = offered.filter((size) => vcpus(size) > vcpus(current));
+	return larger.reduce(
+		(smallest, size) => (vcpus(size) < vcpus(smallest) ? size : smallest),
+		larger[0] ?? current,
+	);
+}

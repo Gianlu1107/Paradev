@@ -24,6 +24,12 @@ export default function NewSessionLayout() {
 				}}
 			/>
 			<Stack.Screen
+				name="machine-size"
+				options={{
+					title: t({ message: "Machine size" }),
+				}}
+			/>
+			<Stack.Screen
 				name="agent"
 				options={{
 					title: t({ message: "Agent" }),
