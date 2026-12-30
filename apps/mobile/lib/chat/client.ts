@@ -11,7 +11,7 @@ import type { ChatRouter } from "@superset/chat-runtime";
 import { createTRPCClient, httpLink } from "@trpc/client";
 import { randomUUID } from "expo-crypto";
 import { getJwt } from "../auth/client";
-import { transportRetryLink } from "../errors";
+import { deadlineFetch, transportRetryLink } from "../errors";
 import { getHostAuthToken } from "../host/client";
 import {
 	isSandboxHost,
@@ -29,6 +29,8 @@ export interface ChatHost {
 	machineId: string;
 }
 
+const CHAT_REQUEST_DEADLINE_MS = 60_000;
+
 const transportCache = new Map<string, ChatTransport>();
 
 export function getChatTransport(hostUrl: string): ChatTransport {
@@ -40,6 +42,7 @@ export function getChatTransport(hostUrl: string): ChatTransport {
 			transportRetryLink(),
 			httpLink({
 				url: `${hostUrl}/chat-v3/trpc`,
+				fetch: deadlineFetch(CHAT_REQUEST_DEADLINE_MS),
 				headers: async (): Promise<Record<string, string>> => {
 					const bearer = await sandboxBearer(hostUrl, getJwt);
 					return bearer ? { Authorization: `Bearer ${bearer}` } : {};

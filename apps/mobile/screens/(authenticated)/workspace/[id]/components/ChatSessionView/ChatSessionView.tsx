@@ -343,7 +343,7 @@ export const ChatSessionView = forwardRef<
 		},
 		[hostUrl, sessionId, workspaceId, onOpenSession, failAlert, t],
 	);
-	const editMessage = useMessageEdit({
+	const { editMessage, sending: sendingEdit } = useMessageEdit({
 		sessionId,
 		workspaceId,
 		hostUrl,
@@ -351,7 +351,14 @@ export const ChatSessionView = forwardRef<
 		running: turnId !== null,
 		onOpenSession,
 	});
-	const canEdit = loaded && !showPlaceholder && !holdPendingPrompts;
+	// An edit hands the agent the messages before it, so all of them must be here.
+	const wholeHistory = chat.history === "loaded" && !chat.hasOlder;
+	const canEdit =
+		loaded &&
+		wholeHistory &&
+		!showPlaceholder &&
+		!holdPendingPrompts &&
+		!sendingEdit;
 
 	const availableModes = session?.availableModes;
 	const modes = useMemo(() => availableModes ?? [], [availableModes]);
