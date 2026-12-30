@@ -22591,6 +22591,9 @@ msgstr "本地主機服務未執行，因此此裝置上沒有任何服務能提
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "本地主機服務剛剛啟動。正在重新連線。"
 
+msgid "The machine ran out of memory and stopped answering."
+msgstr "機器記憶體不足，已停止回應。"
+
 msgid "The machine ran out of memory and stopped answering. A larger size restarts it with more."
 msgstr "機器記憶體不足，已停止回應。較大的規格會以更多記憶體重新啟動機器。"
 

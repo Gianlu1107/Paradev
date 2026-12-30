@@ -22591,6 +22591,9 @@ msgstr "Místní host service neběží, takže pracovní prostor nemá na tomto
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "Místní host service právě naběhla. Připojuji se k ní."
 
+msgid "The machine ran out of memory and stopped answering."
+msgstr "Stroji došla paměť a přestal odpovídat."
+
 msgid "The machine ran out of memory and stopped answering. A larger size restarts it with more."
 msgstr "Stroji došla paměť a přestal odpovídat. Větší velikost ho restartuje s větší pamětí."
 

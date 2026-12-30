@@ -37,6 +37,8 @@ interface NewSessionPreferencesStore {
 	setProject: (placeId: string, projectId: string | null) => void;
 	setBaseBranch: (baseBranch: string | null) => void;
 	setMachineSize: (machineSize: MachineSize | null) => void;
+	/** Forgets the picks made for the next session only. */
+	clearDraftPicks: () => void;
 	setEnvironment: (projectId: string | null, environmentId: string) => void;
 	setModel: (presetId: string, model: string) => void;
 	setEffort: (presetId: string, effort: string) => void;
@@ -70,6 +72,7 @@ export const useNewSessionPreferencesStore =
 					})),
 				setBaseBranch: (baseBranch) => set({ baseBranch }),
 				setMachineSize: (machineSize) => set({ machineSize }),
+				clearDraftPicks: () => set({ baseBranch: null, machineSize: null }),
 				// Another environment can open another repository, without that branch.
 				setEnvironment: (projectId, environmentId) =>
 					set((state) => ({

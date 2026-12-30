@@ -22592,6 +22592,9 @@ msgstr "O serviço do host local não está rodando, então nada neste dispositi
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "O serviço do host local acabou de subir. Reconectando a ele agora."
 
+msgid "The machine ran out of memory and stopped answering."
+msgstr "A máquina ficou sem memória e parou de responder."
+
 msgid "The machine ran out of memory and stopped answering. A larger size restarts it with more."
 msgstr "A máquina ficou sem memória e parou de responder. Um tamanho maior a reinicia com mais memória."
 

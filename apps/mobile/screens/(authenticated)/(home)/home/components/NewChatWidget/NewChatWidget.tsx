@@ -94,14 +94,11 @@ export function NewChatWidget({
 
 	const agentId = useNewSessionPreferencesStore((state) => state.agentId);
 	const baseBranch = useNewSessionPreferencesStore((state) => state.baseBranch);
-	const setBaseBranch = useNewSessionPreferencesStore(
-		(state) => state.setBaseBranch,
-	);
 	const pickedSize = useNewSessionPreferencesStore(
 		(state) => state.machineSize,
 	);
-	const setMachineSize = useNewSessionPreferencesStore(
-		(state) => state.setMachineSize,
+	const clearDraftPicks = useNewSessionPreferencesStore(
+		(state) => state.clearDraftPicks,
 	);
 
 	const { place, selectedTarget, targetsAnswer, targetsError, retryTargets } =
@@ -243,8 +240,7 @@ export function NewChatWidget({
 	// a cloud create that fails before it opens keeps the draft. The native `clear()` reaches only its own text — the tray is
 	// React Native's — so both are cleared here.
 	const resetComposer = () => {
-		setBaseBranch(null);
-		setMachineSize(null);
+		clearDraftPicks();
 		composerRef.current?.clear();
 		draft.clear();
 	};

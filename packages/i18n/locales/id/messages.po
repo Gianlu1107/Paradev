@@ -22591,6 +22591,9 @@ msgstr "Layanan host lokal tidak berjalan, jadi tidak ada yang bisa melayani wor
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "Layanan host lokal baru saja aktif. Menyambungkan kembali sekarang."
 
+msgid "The machine ran out of memory and stopped answering."
+msgstr "Mesin kehabisan memori dan berhenti merespons."
+
 msgid "The machine ran out of memory and stopped answering. A larger size restarts it with more."
 msgstr "Mesin kehabisan memori dan berhenti merespons. Ukuran yang lebih besar memulai ulang mesin dengan memori lebih banyak."
 

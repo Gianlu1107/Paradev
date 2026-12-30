@@ -22585,6 +22585,9 @@ msgstr "Локальна служба хоста не працює, тож ні�
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "Локальна служба хоста щойно запустилася. Під'єднуємося до неї."
 
+msgid "The machine ran out of memory and stopped answering."
+msgstr "Машині забракло пам'яті, і вона перестала відповідати."
+
 msgid "The machine ran out of memory and stopped answering. A larger size restarts it with more."
 msgstr "Машині забракло пам'яті, і вона перестала відповідати. З більшим розміром вона перезапуститься з більшим обсягом пам'яті."
 

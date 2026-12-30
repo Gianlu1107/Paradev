@@ -22,6 +22,7 @@ import {
 import { useWorkspaceDrawerEnabled } from "@/screens/(authenticated)/hooks/useWorkspaceDrawerEnabled";
 import { VoiceLayer } from "@/screens/(authenticated)/voice/VoiceLayer";
 import "@/screens/(authenticated)/stores/lastSessionTabStore";
+import { useForgetDraftPicks } from "@/screens/(authenticated)/hooks/useForgetDraftPicks";
 
 const HOME_SCREEN = "(home)/index";
 
@@ -49,6 +50,7 @@ const settingsScreenOptions = (title: string) => ({
 export default function AuthenticatedLayout() {
 	usePrimeRelayUrl();
 	useRealtimeNudges();
+	useForgetDraftPicks();
 
 	const { t } = useLingui();
 	const { data: session } = useSession();

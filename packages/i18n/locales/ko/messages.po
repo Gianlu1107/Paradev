@@ -22591,6 +22591,9 @@ msgstr "로컬 호스트 서비스가 실행 중이 아니어서 이 기기에�
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "로컬 호스트 서비스가 방금 올라왔습니다. 지금 다시 연결하는 중입니다."
 
+msgid "The machine ran out of memory and stopped answering."
+msgstr "머신의 메모리가 부족해 응답이 중단되었습니다."
+
 msgid "The machine ran out of memory and stopped answering. A larger size restarts it with more."
 msgstr "머신의 메모리가 부족해 응답이 중단되었습니다. 더 큰 크기로 변경하면 더 많은 메모리로 다시 시작됩니다."
 

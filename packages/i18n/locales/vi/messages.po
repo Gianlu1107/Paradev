@@ -22591,6 +22591,9 @@ msgstr "Dịch vụ host cục bộ không chạy nên không có gì trên thi�
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "Dịch vụ host cục bộ vừa khởi động. Đang kết nối lại tới nó."
 
+msgid "The machine ran out of memory and stopped answering."
+msgstr "Máy đã hết bộ nhớ và ngừng phản hồi."
+
 msgid "The machine ran out of memory and stopped answering. A larger size restarts it with more."
 msgstr "Máy đã hết bộ nhớ và ngừng phản hồi. Kích thước lớn hơn sẽ khởi động lại máy với nhiều bộ nhớ hơn."
 

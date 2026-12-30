@@ -20,7 +20,8 @@ export function MachineSizeSheet() {
 	const { workspaces } = useCloudWorkspaces();
 	const { options, failed, refetch } = useMachineSizeOptions();
 	const outOfMemory = useBoxOutOfMemory(id);
-	const { busy, pendingSize, confirmResize } = useMachineControls(id);
+	const { busy, pendingSize, failedSize, confirmResize } =
+		useMachineControls(id);
 
 	const cloud = workspaces.find((row) => row.id === id);
 	const currentSize = cloud ? workspaceMachineSize(cloud.machineSize) : null;
@@ -54,7 +55,9 @@ export function MachineSizeSheet() {
 					failed={failed}
 					onRetry={refetch}
 					onSelect={(option) => {
-						if (busy || option.size === currentSize) return;
+						if (busy) return;
+						if (option.size === currentSize && option.size !== failedSize)
+							return;
 						confirmResize(option, () => {
 							// Closed by hand while it ran: there is no sheet left to pop.
 							if (navigation.isFocused()) router.back();

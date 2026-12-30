@@ -22591,6 +22591,9 @@ msgstr "ローカルのホストサービスが実行されていないため、
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "ローカルのホストサービスが起動しました。今すぐ再接続します。"
 
+msgid "The machine ran out of memory and stopped answering."
+msgstr "マシンがメモリ不足になり、応答しなくなりました。"
+
 msgid "The machine ran out of memory and stopped answering. A larger size restarts it with more."
 msgstr "マシンがメモリ不足になり、応答しなくなりました。サイズを大きくすると、より多くのメモリで再起動します。"
 

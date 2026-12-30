@@ -22591,6 +22591,9 @@ msgstr "Lokalna usługa hosta nie działa, więc nic na tym urządzeniu nie obs�
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "Lokalna usługa hosta właśnie wstała. Trwa ponowne łączenie."
 
+msgid "The machine ran out of memory and stopped answering."
+msgstr "Maszynie zabrakło pamięci i przestała odpowiadać."
+
 msgid "The machine ran out of memory and stopped answering. A larger size restarts it with more."
 msgstr "Maszynie zabrakło pamięci i przestała odpowiadać. Większy rozmiar uruchomi ją ponownie z większą ilością pamięci."
 

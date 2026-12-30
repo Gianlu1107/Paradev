@@ -22591,6 +22591,9 @@ msgstr "Yerel host hizmeti çalışmıyor, bu yüzden bu cihazda hiçbir şey ç
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "Yerel host hizmeti yeni açıldı. Şimdi ona yeniden bağlanılıyor."
 
+msgid "The machine ran out of memory and stopped answering."
+msgstr "Makinenin belleği doldu ve yanıt vermeyi bıraktı."
+
 msgid "The machine ran out of memory and stopped answering. A larger size restarts it with more."
 msgstr "Makinenin belleği doldu ve yanıt vermeyi bıraktı. Daha büyük bir boyut, makineyi daha fazla bellekle yeniden başlatır."
 

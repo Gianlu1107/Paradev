@@ -11,7 +11,11 @@ import { Alert } from "react-native";
 import { useCloudWorkspaceActions } from "@/hooks/useCloudWorkspaceActions";
 import type { MachineSizeOption } from "@/hooks/useMachineSizeOptions";
 import { errorCopy } from "@/lib/errors";
-import { isMachineBusy, machineJobKey } from "./utils/machineJobs";
+import {
+	isMachineBusy,
+	machineJobKey,
+	machineJobState,
+} from "./utils/machineJobs";
 
 interface MachineJob {
 	run: () => Promise<void>;
@@ -31,9 +35,12 @@ export function useMachineControls(workspaceId: string) {
 	const { sleep, restart, resize } = useCloudWorkspaceActions();
 	const queryClient = useQueryClient();
 	const mutationKey = machineJobKey(workspaceId);
-	const running = useMutationState({
-		filters: { mutationKey, status: "pending" },
-		select: (mutation) => mutation.state.variables as MachineJob,
+	const jobs = useMutationState({
+		filters: { mutationKey },
+		select: ({ state }) => ({
+			status: state.status,
+			size: (state.variables as MachineJob | undefined)?.size,
+		}),
 	});
 	const { mutate } = useMutation({
 		mutationKey,
@@ -84,13 +91,13 @@ export function useMachineControls(workspaceId: string) {
 			},
 		);
 
-	const confirmRestart = (onConfirmed: () => void) =>
+	const confirmRestart = (onConfirmed?: () => void) =>
 		confirm(
 			t({ message: "Restart workspace" }),
 			restartNotice,
 			t({ message: "Restart" }),
 			() => {
-				onConfirmed();
+				onConfirmed?.();
 				mutate({
 					run: () => restart(workspaceId),
 					failedTitle: t({ message: "Couldn't restart workspace" }),
@@ -131,8 +138,7 @@ export function useMachineControls(workspaceId: string) {
 		);
 
 	return {
-		busy: running.length > 0,
-		pendingSize: running[0]?.size ?? null,
+		...machineJobState(jobs),
 		confirmSleep,
 		confirmRestart,
 		confirmResize,
