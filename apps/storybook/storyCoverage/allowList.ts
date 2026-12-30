@@ -122,6 +122,8 @@ export const MOBILE_NO_STORY_ALLOWED: Record<string, string> = {
 		"Reads the auth session and the automation's runs. UserMessageBubble shows its fallback.",
 	[`${MOBILE_WORKSPACE}/components/CloudWorkspaceProvisioningState/components/ArchiveWorkspaceButton`]:
 		"Its press archives the workspace through the API.",
+	[`${MOBILE_WORKSPACE}/components/CloudWorkspaceProvisioningState/components/CloudWorkspaceFailedState`]:
+		"Its buttons restart and archive a workspace through the API. Frame, Heading and BranchLine have stories.",
 	[`${MOBILE_WORKSPACE}/components/CloudWorkspaceProvisioningState/components/CloudWorkspaceFilesGoneState`]:
 		"Its buttons create and archive a workspace through the API. Frame, Heading and BranchLine have stories.",
 	[`${MOBILE_WORKSPACE}/components/CloudWorkspaceProvisioningState/components/CloudWorkspaceOutOfMemoryState`]:

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { useCloudWorkspaceActions } from "@/hooks/useCloudWorkspaceActions";
 import type { CloudWorkspaceRow } from "@/hooks/useCloudWorkspaces";
+import { useSession } from "@/lib/auth/client";
 import { errorCopy } from "@/lib/errors";
 import { useUpgrade } from "@/lib/upgrade";
 import { ArchiveWorkspaceButton } from "../ArchiveWorkspaceButton";
@@ -14,13 +15,15 @@ import { Frame } from "../Frame";
 import { Heading } from "../Heading";
 import { failureCopy } from "./utils/failureCopy";
 
-/** Provisioning gave up and its sandbox is gone; the row can be started again. */
+/** Provisioning gave up and its sandbox is gone. Its creator can start it again; the API refuses anyone else. */
 export function CloudWorkspaceFailedState({
 	cloud,
 }: {
 	cloud: CloudWorkspaceRow;
 }) {
 	const { i18n, t } = useLingui();
+	const { data: viewer } = useSession();
+	const isOwner = !!viewer?.user.id && viewer.user.id === cloud.createdByUserId;
 	const { retry } = useCloudWorkspaceActions();
 	const { canManagePlan, openBillingSettings } = useUpgrade();
 	const start = useMutation({
@@ -48,7 +51,11 @@ export function CloudWorkspaceFailedState({
 					</Text>
 				) : null}
 				<Text className="text-muted-foreground text-center text-[13px] leading-relaxed">
-					<Trans>Nothing is running. Try again, or archive it.</Trans>
+					{isOwner ? (
+						<Trans>Nothing is running. Try again, or archive it.</Trans>
+					) : (
+						<Trans>Ask the owner to archive this workspace.</Trans>
+					)}
 				</Text>
 			</View>
 			{managesPlan ? (
@@ -58,21 +65,26 @@ export function CloudWorkspaceFailedState({
 					</Text>
 				</Button>
 			) : null}
-			<View className="flex-row flex-wrap justify-center gap-2">
-				<Button
-					className="h-auto min-h-10"
-					variant={managesPlan ? "secondary" : "default"}
-					onPress={() => start.mutate()}
-					disabled={start.isPending}
-					accessibilityState={{ busy: start.isPending }}
-				>
-					{start.isPending ? <ActivityIndicator size={12} /> : null}
-					<Text>
-						<Trans>Try again</Trans>
-					</Text>
-				</Button>
-				<ArchiveWorkspaceButton workspaceId={cloud.id} />
-			</View>
+			{isOwner ? (
+				<View className="flex-row flex-wrap justify-center gap-2">
+					<Button
+						className="h-auto min-h-10"
+						variant={managesPlan ? "secondary" : "default"}
+						onPress={() => start.mutate()}
+						disabled={start.isPending}
+						accessibilityState={{ busy: start.isPending }}
+					>
+						{start.isPending ? <ActivityIndicator size={12} /> : null}
+						<Text>
+							<Trans>Try again</Trans>
+						</Text>
+					</Button>
+					<ArchiveWorkspaceButton
+						workspaceId={cloud.id}
+						ownerId={cloud.createdByUserId}
+					/>
+				</View>
+			) : null}
 		</Frame>
 	);
 }
