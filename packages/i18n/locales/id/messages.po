@@ -5327,6 +5327,9 @@ msgstr "Lingkungan cloud tidak termasuk dalam paket Anda."
 msgid "Cloud environments check out your repositories from GitHub. Connect these first; you only do this once."
 msgstr "Environment cloud mengambil repositori Anda dari GitHub. Hubungkan ini dulu; Anda hanya melakukannya sekali."
 
+msgid "Cloud environments check out your repositories from GitHub. Install the Paradev GitHub App first; you only do this once."
+msgstr "Environment cloud mengambil repositori Anda dari GitHub. Pasang Paradev GitHub App dulu; Anda hanya melakukannya sekali."
+
 msgid "Cloud GB-hours per seat each month"
 msgstr "GB-jam cloud per kursi setiap bulan"
 
@@ -14242,9 +14245,6 @@ msgstr "Emoji tidak ditemukan"
 
 msgid "No environment variables yet"
 msgstr "Belum ada variabel environment"
-
-msgid "No environments available"
-msgstr "Tidak ada environment yang tersedia"
 
 msgid "No environments found."
 msgstr "Environment tidak ditemukan."
