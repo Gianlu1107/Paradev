@@ -74,6 +74,7 @@ const reactNative = {
 	},
 	AppState: { addEventListener: () => ({ remove: () => {} }) },
 	Dimensions: { get: () => SCREEN },
+	Linking: { openURL: async () => true },
 	Platform: {
 		OS: "ios",
 		select: (choices: Record<string, unknown>) =>
@@ -95,6 +96,7 @@ const reactNative = {
 		</button>
 	),
 	ScrollView: Box,
+	Share: { share: async () => {} },
 	StyleSheet: { create: (styles: unknown) => styles },
 	Text: ({ children }: NativeProps) => <span>{children}</span>,
 	TextInput: Nothing,
