@@ -677,6 +677,7 @@ export const ChatSessionView = forwardRef<
 							key={sessionId}
 							chat={chat}
 							cloud={cloud}
+							workspaceId={workspaceId}
 							onNewChat={onNewChat}
 							onChangeModel={
 								configOptions.some(
