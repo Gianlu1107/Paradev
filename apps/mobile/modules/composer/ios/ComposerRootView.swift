@@ -55,6 +55,9 @@ enum ComposerMetrics {
   static let headerBottomGap: CGFloat = 5
   static let modelIconSize: CGFloat = 16
   static let chipSpacing: CGFloat = 12
+  /// A long branch name has to truncate rather than push the chips after it
+  /// screens away.
+  static let chipMaxLabelWidth: CGFloat = 180
   /// The quick-key strip, matching the gap the React Native composer used
   /// between its `above` cluster and the pill.
   static let quickKeyGap: CGFloat = 10
@@ -803,6 +806,7 @@ struct ComposerRootView: View {
                 // is the split the reference draws. Everything reading the same
                 // weight makes the row look like one long string.
                 .foregroundStyle(chip.muted ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
+                .frame(maxWidth: ComposerMetrics.chipMaxLabelWidth, alignment: .leading)
               Image(systemName: "chevron.down")
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(.secondary)
