@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { isEditableMessage } from "@superset/chat/core";
 import type {
 	ApprovalRequest,
 	Decision,
@@ -41,6 +42,8 @@ interface ChatRowViewProps {
 	onDiscardPrompt: (clientId: string) => void;
 	/** Absent in read-only views, which offer no branching. */
 	onLongPressMessage?: (itemId: string) => void;
+	/** Absent while the chat cannot rewind. */
+	onEditMessage?: (message: UserMessage) => void;
 	onOpenActivity: (key: string) => void;
 }
 
@@ -78,6 +81,7 @@ export const ChatRowView = memo(
 		onRetryPrompt,
 		onDiscardPrompt,
 		onLongPressMessage,
+		onEditMessage,
 		onOpenActivity,
 	}: ChatRowViewProps) {
 		const { t } = useLingui();
@@ -139,15 +143,24 @@ export const ChatRowView = memo(
 
 		const item = row.item;
 		switch (item.kind) {
-			case "user_message":
+			case "user_message": {
+				const message = item as UserMessage;
+				const editable =
+					!message.parentItemId && isEditableMessage(message, harness);
 				return (
 					<UserMessageBubble
-						content={(item as UserMessage).content}
+						content={message.content}
+						onEdit={
+							onEditMessage && editable
+								? () => onEditMessage(message)
+								: undefined
+						}
 						sessionId={sessionId}
 						harness={harness}
 						hostUrl={hostUrl}
 					/>
 				);
+			}
 			case "agent_message":
 				return (
 					<AgentMessage
@@ -216,5 +229,6 @@ export const ChatRowView = memo(
 		prev.onRetryPrompt === next.onRetryPrompt &&
 		prev.onDiscardPrompt === next.onDiscardPrompt &&
 		prev.onLongPressMessage === next.onLongPressMessage &&
+		prev.onEditMessage === next.onEditMessage &&
 		prev.onOpenActivity === next.onOpenActivity,
 );
