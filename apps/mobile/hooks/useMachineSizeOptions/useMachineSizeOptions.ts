@@ -5,8 +5,8 @@ import { MACHINE_SIZE_NAMES } from "@superset/shared/machine-size-names";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useSession } from "@/lib/auth/client";
-import { neverLoaded } from "@/lib/query";
 import { apiClient } from "@/lib/trpc/client";
+import { knownSizes } from "./utils/knownSizes";
 
 const STALE_MS = 5 * 60_000;
 
@@ -41,7 +41,7 @@ export function useMachineSizeOptions({
 
 	const options = useMemo<MachineSizeOption[]>(
 		() =>
-			(data?.sizes ?? []).map(({ name: size, vcpus, memoryGb }) => {
+			knownSizes(data?.sizes ?? []).map(({ name: size, vcpus, memoryGb }) => {
 				const vcpuCount = formatNumber(vcpus);
 				const memory = formatNumber(memoryGb);
 				return {
@@ -56,7 +56,7 @@ export function useMachineSizeOptions({
 	return {
 		options,
 		defaultSize: data?.defaultSize ?? null,
-		failed: neverLoaded(query),
+		failed: query.isLoadingError,
 		refetch: () => void query.refetch(),
 	};
 }

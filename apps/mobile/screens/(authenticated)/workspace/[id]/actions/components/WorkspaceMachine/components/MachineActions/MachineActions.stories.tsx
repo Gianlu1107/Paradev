@@ -32,5 +32,3 @@ export const Awake: Story = {};
 export const Asleep: Story = { args: { awake: false } };
 
 export const Busy: Story = { args: { busy: true } };
-
-export const SizeUnknown: Story = { args: { sizeName: null } };

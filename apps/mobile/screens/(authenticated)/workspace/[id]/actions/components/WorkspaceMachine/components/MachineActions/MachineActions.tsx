@@ -14,8 +14,7 @@ export function MachineActions({
 	onRestart,
 	onSleep,
 }: {
-	/** Null until the sizes load, or for a size the plan no longer offers. */
-	sizeName: string | null;
+	sizeName: string;
 	awake: boolean;
 	busy: boolean;
 	onResize: () => void;
@@ -36,7 +35,7 @@ export function MachineActions({
 				icon={<CpuIcon size={19} color={theme.foreground} />}
 				label={t({ message: "Machine size" })}
 				onPress={busy ? undefined : onResize}
-				trailing={<ListRowValue value={sizeName ?? ""} />}
+				trailing={<ListRowValue value={sizeName} />}
 			/>
 			<ListRow
 				icon={<RotateCwIcon size={19} color={theme.foreground} />}

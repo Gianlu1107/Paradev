@@ -1,8 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import {
-	isMachineSize,
-	LEGACY_MACHINE_SIZE,
 	nextMachineSize,
+	workspaceMachineSize,
 } from "@superset/shared/billing";
 import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { ScrollView } from "react-native";
@@ -23,8 +22,8 @@ export function MachineSizeSheet() {
 	const outOfMemory = useBoxOutOfMemory(id);
 	const { busy, pendingSize, confirmResize } = useMachineControls(id);
 
-	const stored = workspaces.find((row) => row.id === id)?.machineSize;
-	const currentSize = isMachineSize(stored) ? stored : LEGACY_MACHINE_SIZE;
+	const cloud = workspaces.find((row) => row.id === id);
+	const currentSize = cloud ? workspaceMachineSize(cloud.machineSize) : null;
 
 	return (
 		<>
@@ -44,7 +43,7 @@ export function MachineSizeSheet() {
 					options={options}
 					selectedSize={currentSize}
 					suggestedSize={
-						outOfMemory
+						outOfMemory && currentSize
 							? nextMachineSize(
 									options.map((option) => option.size),
 									currentSize,

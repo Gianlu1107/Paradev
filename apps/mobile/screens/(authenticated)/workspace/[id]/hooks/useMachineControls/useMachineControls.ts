@@ -1,12 +1,17 @@
 import { useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/react";
 import type { MachineSize } from "@superset/shared/billing";
-import { useMutation, useMutationState } from "@tanstack/react-query";
+import {
+	useMutation,
+	useMutationState,
+	useQueryClient,
+} from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { Alert } from "react-native";
 import { useCloudWorkspaceActions } from "@/hooks/useCloudWorkspaceActions";
 import type { MachineSizeOption } from "@/hooks/useMachineSizeOptions";
 import { errorCopy } from "@/lib/errors";
+import { isMachineBusy, machineJobKey } from "./utils/machineJobs";
 
 interface MachineJob {
 	run: () => Promise<void>;
@@ -24,7 +29,8 @@ export function useMachineControls(workspaceId: string) {
 	const { formatNumber } = useFormat();
 	const router = useRouter();
 	const { sleep, restart, resize } = useCloudWorkspaceActions();
-	const mutationKey = ["cloud", "machine-job", workspaceId];
+	const queryClient = useQueryClient();
+	const mutationKey = machineJobKey(workspaceId);
 	const running = useMutationState({
 		filters: { mutationKey, status: "pending" },
 		select: (mutation) => mutation.state.variables as MachineJob,
@@ -45,7 +51,14 @@ export function useMachineControls(workspaceId: string) {
 	) =>
 		Alert.alert(title, message, [
 			{ style: "cancel", text: t({ message: "Cancel" }) },
-			{ style: "destructive", text: action, onPress: onConfirm },
+			{
+				style: "destructive",
+				text: action,
+				onPress: () => {
+					// A double tap opens two alerts, and two screens can each open one.
+					if (!isMachineBusy(queryClient, workspaceId)) onConfirm();
+				},
+			},
 		]);
 
 	const restartNotice = t({

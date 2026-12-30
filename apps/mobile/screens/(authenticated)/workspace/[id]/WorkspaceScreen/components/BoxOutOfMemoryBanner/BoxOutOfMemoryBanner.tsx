@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/react";
 import {
-	isMachineSize,
-	LEGACY_MACHINE_SIZE,
 	machineSpec,
 	nextMachineSize,
+	workspaceMachineSize,
 } from "@superset/shared/billing";
 import { MACHINE_SIZE_NAMES } from "@superset/shared/machine-size-names";
 import { useRouter } from "expo-router";
@@ -26,9 +25,7 @@ export function BoxOutOfMemoryBanner({ cloud }: { cloud: CloudWorkspaceRow }) {
 	const { options } = useMachineSizeOptions({ enabled: shown });
 
 	if (!shown) return null;
-	const currentSize = isMachineSize(cloud.machineSize)
-		? cloud.machineSize
-		: LEGACY_MACHINE_SIZE;
+	const currentSize = workspaceMachineSize(cloud.machineSize);
 	const suggested = nextMachineSize(
 		options.map((option) => option.size),
 		currentSize,

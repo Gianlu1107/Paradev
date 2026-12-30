@@ -10,7 +10,11 @@ import { SANDBOX_WAKE_QUERY_KEY } from "@/hooks/useSandboxAccess";
 import { useSession } from "@/lib/auth/client";
 import { clearSandboxAccess } from "@/lib/sandbox-access";
 import { apiClient } from "@/lib/trpc/client";
-import { beginCloudMove, endCloudMove } from "./pendingCloudMoves";
+import {
+	beginCloudMove,
+	endCloudMove,
+	withPendingCloudMoves,
+} from "./pendingCloudMoves";
 
 const LIST_KEY = ["cloud", "cloudWorkspace", "list"];
 /** A restart answers only when the box is up; it must not hold a batch. */
@@ -121,14 +125,14 @@ export function useCloudWorkspaceActions() {
 					failedAt: null,
 				};
 				beginCloudMove("active", starting);
-				queryClient.setQueryData<CloudWorkspaceRow[]>(key, (rows) =>
-					rows?.map((candidate) =>
-						candidate.id === id ? starting : candidate,
-					),
+				queryClient.setQueryData<CloudWorkspaceRow[]>(
+					key,
+					(rows) => rows && withPendingCloudMoves("active", rows),
 				);
 			}
 			try {
 				await apiClient.cloudWorkspace.delete.mutate({ id });
+				clearSandboxAccess(id);
 				await apiClient.cloudWorkspace.unarchive.mutate({ id });
 			} finally {
 				endCloudMove(id);
