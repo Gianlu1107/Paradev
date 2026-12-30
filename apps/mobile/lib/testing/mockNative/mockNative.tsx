@@ -1,5 +1,5 @@
 import { mock } from "bun:test";
-import { createContext, type ReactNode, useContext } from "react";
+import { createContext, Fragment, type ReactNode, useContext } from "react";
 
 interface NativeProps {
 	children?: ReactNode;
@@ -64,6 +64,33 @@ const reanimated = {
 	withTiming: (value: unknown) => value,
 };
 
+interface ListProps {
+	data: unknown[];
+	renderItem: (row: { item: unknown; index: number }) => ReactNode;
+	keyExtractor: (item: unknown, index: number) => string;
+	ListHeaderComponent?: ReactNode;
+	ListEmptyComponent?: ReactNode;
+}
+
+const List = ({
+	data,
+	renderItem,
+	keyExtractor,
+	ListHeaderComponent,
+	ListEmptyComponent,
+}: ListProps) => (
+	<div>
+		{ListHeaderComponent}
+		{data.length === 0
+			? ListEmptyComponent
+			: data.map((item, index) => (
+					<Fragment key={keyExtractor(item, index)}>
+						{renderItem({ item, index })}
+					</Fragment>
+				))}
+	</div>
+);
+
 const SCREEN = { width: 402, height: 874 };
 
 const reactNative = {
@@ -74,6 +101,7 @@ const reactNative = {
 	},
 	AppState: { addEventListener: () => ({ remove: () => {} }) },
 	Dimensions: { get: () => SCREEN },
+	FlatList: List,
 	Platform: {
 		OS: "ios",
 		select: (choices: Record<string, unknown>) =>
