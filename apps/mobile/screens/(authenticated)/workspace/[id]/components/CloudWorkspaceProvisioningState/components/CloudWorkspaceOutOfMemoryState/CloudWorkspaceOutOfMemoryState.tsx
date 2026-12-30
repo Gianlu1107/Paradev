@@ -9,7 +9,6 @@ import { BranchLine } from "../BranchLine";
 import { Frame } from "../Frame";
 import { Heading } from "../Heading";
 
-/** The box stopped answering while it was out of memory: a larger one is the way back. */
 export function CloudWorkspaceOutOfMemoryState({
 	cloud,
 	onRetry,

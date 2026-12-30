@@ -1,4 +1,3 @@
-/** A search over a repository's whole branch list, cut to what a sheet can draw. */
 export function matchBranches(
 	page: {
 		defaultBranch: string | null;

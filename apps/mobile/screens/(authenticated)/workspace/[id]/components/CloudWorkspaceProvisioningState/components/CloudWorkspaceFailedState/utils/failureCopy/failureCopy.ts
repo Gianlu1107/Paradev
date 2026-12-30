@@ -14,7 +14,6 @@ const REASON: Partial<Record<CloudWorkspaceFailureReason, MessageDescriptor>> =
 		create_failed: msg({ message: "The cloud machine could not be created." }),
 	};
 
-/** Why provisioning gave up, and whether only a plan change can fix it. */
 export function failureCopy(reason: CloudWorkspaceFailureReason | null): {
 	reason: MessageDescriptor | null;
 	billing: boolean;

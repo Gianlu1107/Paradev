@@ -9,7 +9,6 @@ import { posthog } from "@/lib/posthog";
 import { useNewSessionPreferencesStore } from "@/screens/(authenticated)/(home)/home/components/NewChatWidget/stores/newSessionPreferencesStore";
 import { MachineSizeList } from "@/screens/(authenticated)/components/MachineSizeList";
 
-/** Picks the machine the next cloud workspace runs on, for that workspace only. */
 export function MachineSizePickerScreen() {
 	const { t } = useLingui();
 	const router = useRouter();

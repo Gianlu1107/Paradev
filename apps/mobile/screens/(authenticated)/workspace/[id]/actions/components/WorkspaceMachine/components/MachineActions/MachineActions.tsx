@@ -17,7 +17,6 @@ export function MachineActions({
 	/** Null until the sizes load, or for a size the plan no longer offers. */
 	sizeName: string | null;
 	awake: boolean;
-	/** One of these is running; none can start until it ends. */
 	busy: boolean;
 	onResize: () => void;
 	onRestart: () => void;
