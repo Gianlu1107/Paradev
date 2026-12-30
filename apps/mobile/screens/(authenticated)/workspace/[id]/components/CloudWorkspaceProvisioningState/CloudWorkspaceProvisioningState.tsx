@@ -103,6 +103,7 @@ function CloudWorkspaceArchivedState({ cloud }: { cloud: CloudWorkspaceRow }) {
 			/>
 			{viewerId && viewerId === cloud.createdByUserId && (
 				<Button
+					className="h-auto min-h-10"
 					onPress={() =>
 						void unarchive(cloud.id).catch(() =>
 							Alert.alert(t({ message: "Unarchive failed" })),
@@ -155,8 +156,9 @@ function CloudWorkspaceUnreachableState({
 					<Trans>Ask the owner to archive this workspace.</Trans>
 				)}
 			</Text>
-			<View className="flex-row gap-2">
+			<View className="flex-row flex-wrap justify-center gap-2">
 				<Button
+					className="h-auto min-h-10"
 					variant="secondary"
 					onPress={onRetry}
 					disabled={retrying}

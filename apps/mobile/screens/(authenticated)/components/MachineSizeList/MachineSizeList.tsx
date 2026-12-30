@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import type { MachineSize } from "@superset/shared/billing";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, useWindowDimensions, View } from "react-native";
 import { Text } from "@/components/ui/text";
 import type { MachineSizeOption } from "@/hooks/useMachineSizeOptions";
 import { ListRow } from "../ListRow";
@@ -26,6 +26,8 @@ export function MachineSizeList({
 	onSelect: (option: MachineSizeOption) => void;
 }) {
 	const { t } = useLingui();
+	const stacked = useWindowDimensions().fontScale > 1.5;
+	const suggested = t({ message: "Suggested", context: "machine size" });
 
 	if (options.length === 0) {
 		return failed ? (
@@ -40,27 +42,34 @@ export function MachineSizeList({
 		);
 	}
 
-	return options.map((option, index) => (
-		<ListRow
-			key={option.size}
-			label={option.name}
-			subtitle={option.spec}
-			isLast={index === options.length - 1}
-			onPress={pendingSize === null ? () => onSelect(option) : undefined}
-			trailing={
-				option.size === pendingSize ? (
-					<ActivityIndicator />
-				) : (
-					<>
-						{option.size === suggestedSize && option.size !== selectedSize ? (
-							<Text className="text-muted-foreground text-sm">
-								{t({ message: "Suggested", context: "machine size" })}
-							</Text>
-						) : null}
-						<ListRowCheck visible={option.size === selectedSize} />
-					</>
-				)
-			}
-		/>
-	));
+	return options.map((option, index) => {
+		const isSuggested =
+			option.size === suggestedSize && option.size !== selectedSize;
+		return (
+			<ListRow
+				key={option.size}
+				label={option.name}
+				subtitle={
+					isSuggested && stacked ? `${option.spec}\n${suggested}` : option.spec
+				}
+				subtitleLines={2}
+				isLast={index === options.length - 1}
+				onPress={pendingSize === null ? () => onSelect(option) : undefined}
+				trailing={
+					option.size === pendingSize ? (
+						<ActivityIndicator />
+					) : (
+						<>
+							{isSuggested && !stacked ? (
+								<Text className="text-muted-foreground text-sm">
+									{suggested}
+								</Text>
+							) : null}
+							<ListRowCheck visible={option.size === selectedSize} />
+						</>
+					)
+				}
+			/>
+		);
+	});
 }

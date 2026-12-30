@@ -50,6 +50,7 @@ export function OutOfMemoryView({
 			</Text>
 			<View className="flex-row flex-wrap justify-center gap-2">
 				<Button
+					className="h-auto min-h-10"
 					onPress={largestSize ? onRestart : onResize}
 					disabled={restarting}
 					accessibilityState={{ busy: restarting }}
@@ -64,6 +65,7 @@ export function OutOfMemoryView({
 					</Text>
 				</Button>
 				<Button
+					className="h-auto min-h-10"
 					variant="secondary"
 					onPress={onRetry}
 					disabled={retrying || restarting}

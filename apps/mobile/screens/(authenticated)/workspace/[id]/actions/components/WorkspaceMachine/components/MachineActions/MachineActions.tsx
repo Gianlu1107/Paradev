@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { CpuIcon, MoonIcon, RotateCwIcon } from "lucide-react-native";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, useWindowDimensions, View } from "react-native";
 import { Text } from "@/components/ui/text";
 import { useTheme } from "@/hooks/useTheme";
 import { ListRow } from "@/screens/(authenticated)/components/ListRow";
@@ -23,6 +23,7 @@ export function MachineActions({
 }) {
 	const { t } = useLingui();
 	const theme = useTheme();
+	const stacked = useWindowDimensions().fontScale > 1.5;
 	return (
 		<View className="mt-9">
 			<View className="flex-row items-center gap-2">
@@ -35,7 +36,8 @@ export function MachineActions({
 				icon={<CpuIcon size={19} color={theme.foreground} />}
 				label={t({ message: "Machine size" })}
 				onPress={busy ? undefined : onResize}
-				trailing={<ListRowValue value={sizeName} />}
+				subtitle={stacked ? sizeName : undefined}
+				trailing={stacked ? null : <ListRowValue value={sizeName} />}
 			/>
 			<ListRow
 				icon={<RotateCwIcon size={19} color={theme.foreground} />}

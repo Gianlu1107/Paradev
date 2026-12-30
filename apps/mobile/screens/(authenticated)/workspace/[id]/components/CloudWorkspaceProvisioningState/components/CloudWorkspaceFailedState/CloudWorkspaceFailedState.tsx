@@ -52,14 +52,15 @@ export function CloudWorkspaceFailedState({
 				</Text>
 			</View>
 			{managesPlan ? (
-				<Button onPress={openBillingSettings}>
+				<Button className="h-auto min-h-10" onPress={openBillingSettings}>
 					<Text>
 						<Trans>Manage plan</Trans>
 					</Text>
 				</Button>
 			) : null}
-			<View className="flex-row gap-2">
+			<View className="flex-row flex-wrap justify-center gap-2">
 				<Button
+					className="h-auto min-h-10"
 					variant={managesPlan ? "secondary" : "default"}
 					onPress={() => start.mutate()}
 					disabled={start.isPending}
