@@ -788,31 +788,34 @@ struct ComposerRootView: View {
   /// Frame 4: `superset main ⌄` · `☁ Cloud ⌄`, above the editor. Absent on the
   /// session surface (frame 13), which is simply an empty array.
   private var headerRow: some View {
-    HStack(spacing: ComposerMetrics.chipSpacing) {
-      ForEach(model.headerChips) { chip in
-        Button { model.onChipPress?(chip.id) } label: {
-          HStack(spacing: 4) {
-            if chip.hasIcon {
-              ComposerOptionIcon(option: chip)
-                .padding(.trailing, 2)
+    ScrollView(.horizontal) {
+      HStack(spacing: ComposerMetrics.chipSpacing) {
+        ForEach(model.headerChips) { chip in
+          Button { model.onChipPress?(chip.id) } label: {
+            HStack(spacing: 4) {
+              if chip.hasIcon {
+                ComposerOptionIcon(option: chip)
+                  .padding(.trailing, 2)
+              }
+              Text(chip.label)
+                .font(.system(size: ComposerMetrics.chromeFontSize))
+                // The project is the subject and the branch qualifies it, which
+                // is the split the reference draws. Everything reading the same
+                // weight makes the row look like one long string.
+                .foregroundStyle(chip.muted ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
+              Image(systemName: "chevron.down")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.secondary)
             }
-            Text(chip.label)
-              .font(.system(size: ComposerMetrics.chromeFontSize))
-              // The project is the subject and the branch qualifies it, which
-              // is the split the reference draws. Everything reading the same
-              // weight makes the row look like one long string.
-              .foregroundStyle(chip.muted ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
-            Image(systemName: "chevron.down")
-              .font(.system(size: 11, weight: .semibold))
-              .foregroundStyle(.secondary)
+            .lineLimit(1)
           }
-          .lineLimit(1)
+          .buttonStyle(.plain)
         }
-        .buttonStyle(.plain)
       }
-      Spacer(minLength: 0)
+      .padding(.horizontal, ComposerMetrics.textInset + ComposerMetrics.rowPadding)
     }
-    .padding(.horizontal, ComposerMetrics.textInset + ComposerMetrics.rowPadding)
+    .scrollIndicators(.hidden)
+    .fixedSize(horizontal: false, vertical: true)
     .padding(.bottom, ComposerMetrics.headerBottomGap)
   }
 }
