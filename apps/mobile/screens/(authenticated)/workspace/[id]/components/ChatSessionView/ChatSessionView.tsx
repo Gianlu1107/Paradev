@@ -36,6 +36,7 @@ import {
 import { Alert, View } from "react-native";
 import { Conversation } from "@/components/ai-elements/conversation";
 import { Text } from "@/components/ui/text";
+import { showActionSheet } from "@/lib/action-sheet";
 import type { ChatAttachmentPart } from "@/lib/attachments/chatParts";
 import {
 	type ChatHost,
@@ -325,24 +326,36 @@ export const ChatSessionView = forwardRef<
 
 	const branchFrom = useCallback(
 		(itemId: string) => {
-			const transport = getChatTransport(hostUrl);
-			void transport
-				.forkSession({
-					commandId: randomUUID(),
-					sessionId,
-					workspaceId,
-					fromItemId: itemId,
-				})
-				.then((forked) => {
-					if (!forked) {
-						Alert.alert(
-							t({ message: "This agent can't branch a conversation" }),
-						);
-						return;
-					}
-					onOpenSession(forked.sessionId);
-				})
-				.catch(failAlert(t({ message: "Could not branch the chat" })));
+			showActionSheet(
+				{
+					options: [
+						t({ message: "Branch from here" }),
+						t({ message: "Cancel" }),
+					],
+					cancelButtonIndex: 1,
+				},
+				(index) => {
+					if (index !== 0) return;
+					const transport = getChatTransport(hostUrl);
+					void transport
+						.forkSession({
+							commandId: randomUUID(),
+							sessionId,
+							workspaceId,
+							fromItemId: itemId,
+						})
+						.then((forked) => {
+							if (!forked) {
+								Alert.alert(
+									t({ message: "This agent can't branch a conversation" }),
+								);
+								return;
+							}
+							onOpenSession(forked.sessionId);
+						})
+						.catch(failAlert(t({ message: "Could not branch the chat" })));
+				},
+			);
 		},
 		[hostUrl, sessionId, workspaceId, onOpenSession, failAlert, t],
 	);
@@ -565,7 +578,7 @@ export const ChatSessionView = forwardRef<
 				hostUrl={hostUrl}
 				items={shown.items}
 				onDiscardPrompt={chat.discardPrompt}
-				onLongPressMessage={showPlaceholder ? undefined : branchFrom}
+				onBranchMessage={showPlaceholder ? undefined : branchFrom}
 				editing={row.kind === "item" && row.item.id === editingId}
 				onEditMessage={editMessage}
 				onOpenActivity={openActivity}
