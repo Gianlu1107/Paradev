@@ -4468,6 +4468,9 @@ msgstr "Cancel"
 msgid "Cancel download"
 msgstr "Cancel download"
 
+msgid "Cancel edit"
+msgstr "Cancel edit"
+
 msgid "Cancel edits"
 msgstr "Cancel edits"
 
@@ -19316,6 +19319,9 @@ msgstr "Save as view"
 msgid "Save checkpoint"
 msgstr "Save checkpoint"
 
+msgid "Save edit"
+msgstr "Save edit"
+
 msgid "Save edits"
 msgstr "Save edits"
 
@@ -24737,6 +24743,9 @@ msgstr "Wait for the limit to reset, or switch account"
 
 msgid "Wait for workspace setup before starting agents"
 msgstr "Wait for workspace setup before starting agents"
+
+msgid "Wait until the chat has loaded."
+msgstr "Wait until the chat has loaded."
 
 msgctxt "Paradev tool"
 msgid "Waited for agent"

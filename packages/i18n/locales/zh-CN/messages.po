@@ -4468,6 +4468,9 @@ msgstr "取消"
 msgid "Cancel download"
 msgstr "取消下载"
 
+msgid "Cancel edit"
+msgstr "取消编辑"
+
 msgid "Cancel edits"
 msgstr "取消编辑"
 
@@ -19316,6 +19319,9 @@ msgstr "另存为视图"
 msgid "Save checkpoint"
 msgstr "保存检查点"
 
+msgid "Save edit"
+msgstr "保存编辑"
+
 msgid "Save edits"
 msgstr "保存编辑"
 
@@ -24737,6 +24743,9 @@ msgstr "请等待上限重置，或切换账号"
 
 msgid "Wait for workspace setup before starting agents"
 msgstr "启动智能体前等待工作区设置完成"
+
+msgid "Wait until the chat has loaded."
+msgstr "请等待聊天加载完成。"
 
 msgctxt "Paradev tool"
 msgid "Waited for agent"

@@ -4468,6 +4468,9 @@ msgstr "İptal"
 msgid "Cancel download"
 msgstr "İndirmeyi iptal et"
 
+msgid "Cancel edit"
+msgstr "Düzenlemeyi iptal et"
+
 msgid "Cancel edits"
 msgstr "Düzenlemeleri iptal et"
 
@@ -19316,6 +19319,9 @@ msgstr "Görünüm olarak kaydet"
 msgid "Save checkpoint"
 msgstr "Kontrol noktası kaydet"
 
+msgid "Save edit"
+msgstr "Düzenlemeyi kaydet"
+
 msgid "Save edits"
 msgstr "Düzenlemeleri kaydet"
 
@@ -24737,6 +24743,9 @@ msgstr "Sınırın sıfırlanmasını bekleyin veya hesap değiştirin"
 
 msgid "Wait for workspace setup before starting agents"
 msgstr "Ajanları başlatmadan önce çalışma alanı kurulumunu bekle"
+
+msgid "Wait until the chat has loaded."
+msgstr "Sohbetin yüklenmesini bekleyin."
 
 msgctxt "Paradev tool"
 msgid "Waited for agent"

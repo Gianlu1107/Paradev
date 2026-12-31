@@ -4462,6 +4462,9 @@ msgstr "Скасувати"
 msgid "Cancel download"
 msgstr "Скасувати завантаження"
 
+msgid "Cancel edit"
+msgstr "Скасувати редагування"
+
 msgid "Cancel edits"
 msgstr "Скасувати зміни"
 
@@ -19310,6 +19313,9 @@ msgstr "Зберегти як подання"
 msgid "Save checkpoint"
 msgstr "Зберегти контрольну точку"
 
+msgid "Save edit"
+msgstr "Зберегти зміни"
+
 msgid "Save edits"
 msgstr "Зберегти правки"
 
@@ -24731,6 +24737,9 @@ msgstr "Дочекайтеся скидання ліміту або змініт
 
 msgid "Wait for workspace setup before starting agents"
 msgstr "Чекати на налаштування робочого простору перед запуском агентів"
+
+msgid "Wait until the chat has loaded."
+msgstr "Зачекайте, доки чат завантажиться."
 
 msgctxt "Paradev tool"
 msgid "Waited for agent"

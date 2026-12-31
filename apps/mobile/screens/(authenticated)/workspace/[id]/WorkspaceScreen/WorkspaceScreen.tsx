@@ -1593,6 +1593,11 @@ export function WorkspaceScreen() {
 		],
 	);
 
+	const saveEdit = useCallback(async () => {
+		if (!chatRef.current) throw new Error("Chat is not connected");
+		return chatRef.current.saveEdit();
+	}, []);
+
 	const handleQuickKey = useCallback(
 		(key: TerminalQuickKey) => {
 			if (key.submits) {
@@ -2154,6 +2159,8 @@ export function WorkspaceScreen() {
 			{showComposer && !voiceActive ? (
 				<TerminalComposer
 					workspaceId={id}
+					sessionId={activeTerminalId}
+					onSaveEdit={saveEdit}
 					allowAttachments={chatOpen || activeRow?.agentId != null}
 					slashCommands={slashCommands}
 					quickKeysAction={

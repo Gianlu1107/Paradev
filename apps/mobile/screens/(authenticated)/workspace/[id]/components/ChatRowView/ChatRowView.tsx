@@ -35,6 +35,8 @@ interface ChatRowViewProps {
 	text: string;
 	harness: string | undefined;
 	hostUrl?: string;
+	/** The message is open in the composer. */
+	editing?: boolean;
 	/** Absent in read-only views, which draw approvals without their buttons. */
 	onRespond?: (approvalId: string, decision: Decision) => Promise<void>;
 	onRetryPrompt: (clientId: string) => void;
@@ -75,6 +77,7 @@ export const ChatRowView = memo(
 		text,
 		harness,
 		hostUrl,
+		editing = false,
 		onRespond,
 		onRetryPrompt,
 		onDiscardPrompt,
@@ -149,10 +152,11 @@ export const ChatRowView = memo(
 					<UserMessageBubble
 						content={message.content}
 						onEdit={
-							onEditMessage && editable
+							onEditMessage && editable && !editing
 								? () => onEditMessage(message)
 								: undefined
 						}
+						editing={editing}
 						sessionId={sessionId}
 						harness={harness}
 						hostUrl={hostUrl}
@@ -221,6 +225,7 @@ export const ChatRowView = memo(
 		prev.text === next.text &&
 		prev.harness === next.harness &&
 		prev.hostUrl === next.hostUrl &&
+		prev.editing === next.editing &&
 		prev.onRespond === next.onRespond &&
 		prev.onRetryPrompt === next.onRetryPrompt &&
 		prev.onDiscardPrompt === next.onDiscardPrompt &&
