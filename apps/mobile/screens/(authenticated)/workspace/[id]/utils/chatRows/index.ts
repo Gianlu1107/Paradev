@@ -6,5 +6,4 @@ export {
 	groupActivity,
 	groupPositions,
 	isActivityLive,
-	lastReplyKeys,
 } from "./chatRows";

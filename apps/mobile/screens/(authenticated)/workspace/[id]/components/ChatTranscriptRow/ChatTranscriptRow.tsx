@@ -9,7 +9,6 @@ export function ChatTranscriptRow({
 	row,
 	text,
 	position,
-	isLastReply,
 	items,
 	sessionId,
 	harness,
@@ -24,7 +23,6 @@ export function ChatTranscriptRow({
 	row: ChatRow;
 	text: string;
 	position: GroupPosition;
-	isLastReply: boolean;
 	items: SessionSnapshot["items"];
 	sessionId?: string;
 	harness: string | undefined;
@@ -53,7 +51,6 @@ export function ChatTranscriptRow({
 				onOpenActivity={onOpenActivity}
 				onRespond={onRespond}
 				onRetryPrompt={onRetryPrompt}
-				isLastReply={isLastReply}
 				row={row}
 				text={text}
 			/>

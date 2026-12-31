@@ -252,7 +252,7 @@ export const ChatSessionView = forwardRef<
 				: [...chat.outbox, ...pendingOutbox(pendingPrompts, pendingIds)],
 		[chat.outbox, pendingPrompts, pendingIds],
 	);
-	const { textRows, positions, replyEnds, openActivity } = useChatTranscript(
+	const { textRows, positions, openActivity } = useChatTranscript(
 		shown,
 		outbox,
 		workspaceId,
@@ -560,7 +560,6 @@ export const ChatSessionView = forwardRef<
 			<ChatTranscriptRow
 				harness={harness}
 				hostUrl={hostUrl}
-				isLastReply={replyEnds.has(row.key)}
 				items={shown.items}
 				onDiscardPrompt={chat.discardPrompt}
 				onLongPressMessage={showPlaceholder ? undefined : branchFrom}
@@ -586,7 +585,6 @@ export const ChatSessionView = forwardRef<
 			canEdit,
 			showPlaceholder,
 			positions,
-			replyEnds,
 			openActivity,
 		],
 	);

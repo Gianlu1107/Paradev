@@ -12,7 +12,6 @@ import {
 	chatRows,
 	groupActivity,
 	groupPositions,
-	lastReplyKeys,
 } from "../../utils/chatRows";
 import { type TextRow, withRowText } from "./utils/withRowText";
 
@@ -33,7 +32,6 @@ function activityTexts(
 export interface ChatTranscript {
 	textRows: TextRow[];
 	positions: ReturnType<typeof groupPositions>;
-	replyEnds: Set<string>;
 	openActivity: (key: string) => void;
 }
 
@@ -62,7 +60,6 @@ export function useChatTranscript(
 		[rows, snapshot, textRowCache],
 	);
 	const positions = useMemo(() => groupPositions(rows), [rows]);
-	const replyEnds = useMemo(() => lastReplyKeys(rows), [rows]);
 
 	const router = useRouter();
 	const latest = useRef({ rows, snapshot });
@@ -89,5 +86,5 @@ export function useChatTranscript(
 			.publish(row.rows, activityTexts(row.rows, snapshot));
 	}, [openActivityKey, rows, snapshot]);
 
-	return { textRows, positions, replyEnds, openActivity };
+	return { textRows, positions, openActivity };
 }

@@ -31,7 +31,6 @@ interface ChatRowViewProps {
 	sessionId?: string | undefined;
 	row: ChatRow;
 	asker?: string | undefined;
-	isLastReply: boolean;
 	/** The streamed text for a message or thought, else its stored text. */
 	text: string;
 	harness: string | undefined;
@@ -73,7 +72,6 @@ export const ChatRowView = memo(
 		sessionId,
 		row,
 		asker,
-		isLastReply,
 		text,
 		harness,
 		hostUrl,
@@ -167,7 +165,6 @@ export const ChatRowView = memo(
 						onBranch={
 							onLongPressMessage ? () => onLongPressMessage(item.id) : undefined
 						}
-						showActions={isLastReply && item.completedAtMs !== undefined}
 						streaming={item.completedAtMs === undefined}
 						text={text}
 					/>
@@ -221,7 +218,6 @@ export const ChatRowView = memo(
 		prev.sessionId === next.sessionId &&
 		sameRow(prev.row, next.row) &&
 		prev.asker === next.asker &&
-		prev.isLastReply === next.isLastReply &&
 		prev.text === next.text &&
 		prev.harness === next.harness &&
 		prev.hostUrl === next.hostUrl &&

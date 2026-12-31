@@ -74,7 +74,7 @@ export function StoredChatView({
 	const columnInset = useColumnInset(16);
 	const tapHandlers = useTapHandlers(onTap);
 	const outbox = useMemo(() => pendingOutbox(pendingPrompts), [pendingPrompts]);
-	const { textRows, positions, replyEnds, openActivity } = useChatTranscript(
+	const { textRows, positions, openActivity } = useChatTranscript(
 		snapshot,
 		outbox,
 		workspaceId,
@@ -91,7 +91,6 @@ export function StoredChatView({
 			<ChatTranscriptRow
 				harness={harness}
 				hostUrl={hostUrl}
-				isLastReply={replyEnds.has(row.key)}
 				items={snapshot.items}
 				onDiscardPrompt={ignore}
 				onOpenActivity={openActivity}
@@ -101,7 +100,7 @@ export function StoredChatView({
 				text={text}
 			/>
 		),
-		[harness, hostUrl, snapshot, positions, replyEnds, openActivity],
+		[harness, hostUrl, snapshot, positions, openActivity],
 	);
 
 	return (
