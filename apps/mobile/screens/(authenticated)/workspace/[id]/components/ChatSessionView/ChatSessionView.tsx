@@ -593,6 +593,11 @@ export const ChatSessionView = forwardRef<
 		],
 	);
 
+	const editingIndex = editingId
+		? textRows.findIndex(
+				({ row }) => row.kind === "item" && row.item.id === editingId,
+			)
+		: -1;
 	const rowState = useMemo(
 		() => ({ editMessage, editingId }),
 		[editMessage, editingId],
@@ -636,6 +641,7 @@ export const ChatSessionView = forwardRef<
 						}}
 						data={textRows}
 						extraData={rowState}
+						{...(editingIndex >= 0 && { maintainScrollAtEnd: false })}
 						key={listKey}
 						keyExtractor={({ row }) => row.key}
 						ListHeaderComponent={
@@ -668,13 +674,14 @@ export const ChatSessionView = forwardRef<
 					>
 						<StickToBottom inset={dockHeight} />
 						<ScrollToBottom />
-						<RevealEditedMessage
-							editingId={editingId}
-							index={textRows.findIndex(
-								({ row }) => row.kind === "item" && row.item.id === editingId,
-							)}
-							top={headerHeight + 16}
-						/>
+						{editingIndex >= 0 ? (
+							<RevealEditedMessage
+								key={editingId}
+								index={editingIndex}
+								top={headerHeight + 16}
+								bottom={dockHeight + 8}
+							/>
+						) : null}
 					</Conversation>
 					{opening ? (
 						<View className="absolute inset-0" pointerEvents="none">
