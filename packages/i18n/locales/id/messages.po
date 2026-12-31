@@ -19954,6 +19954,9 @@ msgstr "Pilih tim"
 msgid "Select terminal script directory"
 msgstr "Pilih direktori skrip terminal"
 
+msgid "Select text"
+msgstr "Pilih teks"
+
 msgid "Select worktree location"
 msgstr "Pilih lokasi worktree"
 

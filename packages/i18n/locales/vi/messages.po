@@ -19954,6 +19954,9 @@ msgstr "Chọn nhóm"
 msgid "Select terminal script directory"
 msgstr "Chọn thư mục cho script terminal"
 
+msgid "Select text"
+msgstr "Chọn văn bản"
+
 msgid "Select worktree location"
 msgstr "Chọn vị trí worktree"
 
